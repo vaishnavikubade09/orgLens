@@ -1,0 +1,10 @@
+{
+  "packageDirectories": [
+  { "path": "force-app" },
+  { "path": "demo", "default": true }
+],
+  "name": "dx-project",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "68.0"
+}
