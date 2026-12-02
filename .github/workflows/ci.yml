@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+
+      - name: Log in to the org
+        run: |
+          echo "${{ secrets.SFDX_AUTH_URL }}" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias ci --set-default
+          rm auth.txt
+
+      - name: Scan code
+        run: |
+          sf plugins install code-analyzer
+          sf code-analyzer run --workspace force-app --severity-threshold 2
+
+      - name: Validate deploy and run Apex tests (pull requests)
+        if: github.event_name == 'pull_request'
+        run: sf project deploy validate --source-dir force-app --test-level RunLocalTests --wait 30
+
+      - name: Deploy (merges to main)
+        if: github.event_name == 'push'
+        run: sf project deploy start --source-dir force-app --test-level RunLocalTests --wait 30
