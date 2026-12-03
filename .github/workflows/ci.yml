@@ -22,10 +22,17 @@ jobs:
         run: npm install --global @salesforce/cli
 
       - name: Log in to the org
+        env:
+          SF_CLIENT_ID: ${{ secrets.SF_CONSUMER_KEY }}
+          SF_CLIENT_SECRET: ${{ secrets.SF_CONSUMER_SECRET }}
+          ORG_URL: https://orgfarm-5845e25d59-dev-ed.develop.my.salesforce.com
         run: |
-          echo "${{ secrets.SFDX_AUTH_URL }}" > auth.txt
-          sf org login sfdx-url --sfdx-url-file auth.txt --alias ci --set-default
-          rm auth.txt
+          TOKEN=$(curl -s -X POST "$ORG_URL/services/oauth2/token" \
+            -d grant_type=client_credentials \
+            -d client_id="$SF_CLIENT_ID" -d client_secret="$SF_CLIENT_SECRET" \
+            | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);if(!j.access_token){console.error(j.error+': '+j.error_description);process.exit(1)}process.stdout.write(j.access_token)})")
+          echo "::add-mask::$TOKEN"
+          SF_ACCESS_TOKEN="$TOKEN" sf org login access-token --instance-url "$ORG_URL" --no-prompt --alias ci --set-default
 
       - name: Scan code
         run: |
