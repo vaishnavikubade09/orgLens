@@ -22,8 +22,8 @@
 ## 5. Week 2, Task 1: how this org stores metadata
 | Query | Works with Tooling API? | Result |
 | --- | --- | --- |
-| Q1 EntityDefinition | | DurableId = |
-| Q2 ApexTrigger | | TableEnumOrId shows: |
-| Q3 FlowDefinitionView | | TriggerObjectOrEventId shows: |
-| Q4 ApexClass | | |
-| Q5 Flow (Metadata) | | |
+| Q1 EntityDefinition | | DurableId = 01Iaj00000Gmf4T |
+| Q2 ApexTrigger | | TableEnumOrId shows: Demo_Order__c |
+| Q3 FlowDefinitionView | | TriggerObjectOrEventId shows: Demo_Order__c |
+| Q4 ApexClass | | public with sharing class DemoDiscountService {    public static Decimal standardDiscount(Decimal amount) {        return amount == null ? 0 : amount * 0.05;    }    public static Decimal loyaltyDiscount(Decimal amount, Integer years) {        if (amount == null || years == null) { return 0; }        if (years > 5) { return amount * 0.15; }        return amount * 0.10;    }    public static Decimal bulkDiscount(Decimal amount, Integer quantity) {        if (amount == null || quantity == null) { return 0; }       return quantity >= 100 ? amount * 0.20 : 0;    }} |
+| Q5 Flow (Metadata) | | 301aj00004Mr63lAAB |
