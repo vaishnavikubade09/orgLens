@@ -16,6 +16,10 @@
         <apexClass>FindAutomationAction</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>SaveFindingAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
         <externalCredentialPrincipal>OrgLens_Tooling-OrgLensPrincipal</externalCredentialPrincipal>
