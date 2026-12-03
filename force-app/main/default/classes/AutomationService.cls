@@ -51,7 +51,10 @@ public with sharing class AutomationService {
         List<Map<String, Object>> rows = new List<Map<String, Object>>();
         for (FlowDefinitionView f : [
                 SELECT ApiName, IsActive, TriggerType, TriggerObjectOrEventId
-                FROM FlowDefinitionView]) {
+                FROM FlowDefinitionView
+                WHERE ProcessType = 'AutoLaunchedFlow'
+                WITH USER_MODE
+                LIMIT 2000]) {
             if (f.TriggerType == null || f.TriggerObjectOrEventId == null) {
                 continue;   // not a record-triggered Flow
             }
