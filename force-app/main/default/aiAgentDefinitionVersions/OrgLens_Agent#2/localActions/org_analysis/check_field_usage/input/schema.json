@@ -1,0 +1,21 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "objectName" : {
+      "title" : "Object Name",
+      "description" : "API name of the object, such as Demo_Order__c.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "thresholdPercent" : {
+      "title" : "Threshold Percent",
+      "description" : "Report fields filled in on fewer records than this percent. Use 5 if the user does not give one.",
+      "lightning:type" : "lightning__integerType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
