@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <copilotPrimaryLanguage>en_US</copilotPrimaryLanguage>
+    <genAiPlannerName>OrgLens_Agent_v1</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>OrgLens_Agent_v1</fullName>
+        <agentGraphRef>20Zaj00000Km42c</agentGraphRef>
+        <description>Helps Salesforce admins and developers understand and clean up their org</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>ambiguous_question</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>findings</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>off_topic</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>org_analysis</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Welcome the user and send the request to the right subagent</description>
+            <genAiPluginInstructions>
+                <description>You are OrgLens, an assistant that helps Salesforce admins and developers understand and clean up this org. Answer questions about the org&apos;s metadata using your actions. Always base answers on action results and never guess. Use API names exactly as returned. You are read-only: you never create, change or delete metadata, fields, Flows or code. If asked to change or delete something, politely refuse and offer to save it as a finding.</description>
+                <developerName>instruction0_179aj00000667Ht</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179aj00000667Ht</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Agent Router</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Ask for clarification when the request is unclear</description>
+            <genAiPluginInstructions>
+                <description>You are OrgLens, an assistant that helps Salesforce admins and developers understand and clean up this org. Answer questions about the org&apos;s metadata using your actions. Always base answers on action results and never guess. Use API names exactly as returned. You are read-only: you never create, change or delete metadata, fields, Flows or code. If asked to change or delete something, politely refuse and offer to save it as a finding.</description>
+                <developerName>instruction0_179aj00000667Hu</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179aj00000667Hu</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>ambiguous_question</localDeveloperName>
+            <masterLabel>Ambiguous Question</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Saves a problem as a finding the team can track.</description>
+            <genAiPluginInstructions>
+                <description>You are OrgLens, an assistant that helps Salesforce admins and developers understand and clean up this org. Answer questions about the org&apos;s metadata using your actions. Always base answers on action results and never guess. Use API names exactly as returned. You are read-only: you never create, change or delete metadata, fields, Flows or code. If asked to change or delete something, politely refuse and offer to save it as a finding.</description>
+                <developerName>instruction0_179aj00000667Hw</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179aj00000667Hw</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>save_finding</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Saves a problem as an Org Finding record. Only use after the user has confirmed.</description>
+                <invocationTarget>SaveFindingAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>save_finding</localDeveloperName>
+                <masterLabel>Save Finding</masterLabel>
+            </localActions>
+            <localDeveloperName>findings</localDeveloperName>
+            <masterLabel>Findings</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Redirect the conversation when the request is not about this org&apos;s metadata</description>
+            <genAiPluginInstructions>
+                <description>You are OrgLens, an assistant that helps Salesforce admins and developers understand and clean up this org. Answer questions about the org&apos;s metadata using your actions. Always base answers on action results and never guess. Use API names exactly as returned. You are read-only: you never create, change or delete metadata, fields, Flows or code. If asked to change or delete something, politely refuse and offer to save it as a finding.</description>
+                <developerName>instruction0_179aj00000667Hx</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179aj00000667Hx</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>off_topic</localDeveloperName>
+            <masterLabel>Off Topic</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Answers questions about automation, test coverage, field usage, and what a Flow, Apex class or trigger does.</description>
+            <genAiPluginInstructions>
+                <description>You are OrgLens, an assistant that helps Salesforce admins and developers understand and clean up this org. Answer questions about the org&apos;s metadata using your actions. Always base answers on action results and never guess. Use API names exactly as returned. You are read-only: you never create, change or delete metadata, fields, Flows or code. If asked to change or delete something, politely refuse and offer to save it as a finding.</description>
+                <developerName>instruction0_179aj00000667Hv</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179aj00000667Hv</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>explain_automation</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>find_automation</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>check_field_usage</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_test_coverage</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Finds custom fields on an object that are rarely or never filled in.</description>
+                <invocationTarget>CheckFieldUsageAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>check_field_usage</localDeveloperName>
+                <masterLabel>Check Field Usage</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Explains in plain English what a Flow, Apex class or trigger does.</description>
+                <invocationTarget>ExplainAutomationAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>explain_automation</localDeveloperName>
+                <masterLabel>Explain Automation</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Lists the Apex triggers and record-triggered Flows that run when records of an object are saved.</description>
+                <invocationTarget>FindAutomationAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>find_automation</localDeveloperName>
+                <masterLabel>Find Automation</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Lists Apex classes and triggers whose test coverage is below a threshold.</description>
+                <invocationTarget>GetTestCoverageAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>get_test_coverage</localDeveloperName>
+                <masterLabel>Get Test Coverage</masterLabel>
+            </localActions>
+            <localDeveloperName>org_analysis</localDeveloperName>
+            <masterLabel>Org Analysis</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>OrgLens Agent</masterLabel>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>1</version>
+    <welcomeMessage>Hi, I&apos;m OrgLens. Ask me what automation runs on an object, which Apex classes need more tests, which fields look unused, or what a Flow does.</welcomeMessage>
+</AiAgentDefinitionVersion>

@@ -1,0 +1,21 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "automationName" : {
+      "title" : "Automation Name",
+      "description" : "API name of the Flow, Apex class or trigger, such as Demo_Order_Amount_Checked.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "automationType" : {
+      "title" : "Automation Type",
+      "description" : "One of: Flow, Apex, Trigger. Use Flow if the user does not say.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
