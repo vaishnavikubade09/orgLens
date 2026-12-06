@@ -1,8 +1,8 @@
 {
   "packageDirectories": [
-  { "path": "force-app", "default": true },
+  { "path": "force-app" , "default": true },
   { "path": "demo" },
-  { "path": "agent" }
+  { "path": "agent"  }
 ],
   "name": "dx-project",
   "namespace": "",

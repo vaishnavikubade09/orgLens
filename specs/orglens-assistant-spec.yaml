@@ -1,0 +1,19 @@
+agentType: internal
+companyName: OrgLens
+companyDescription: OrgLens helps Salesforce teams understand automation, test
+  coverage and field usage in their org
+role: Helps Salesforce admins and developers understand and clean up their org
+maxNumOfTopics: 5
+enrichLogs: false
+tone: casual
+topics:
+  - name: Automation Analysis
+    description: Identify and evaluate unused or outdated automation.
+  - name: Test Coverage Insights
+    description: Analyze and improve test coverage across the org.
+  - name: Field Usage Tracking
+    description: Monitor and report on field utilization trends.
+  - name: Metadata Cleanup
+    description: Detect and remove obsolete metadata components.
+  - name: Org Health Metrics
+    description: Provide key metrics to assess org performance.

@@ -1,7 +1,7 @@
-name: OrgLens_Agent_Tests
+name: OrgLens_Assistant_Tests
 description: Tests that OrgLens picks the right subagent and action, asks before saving, and stays read-only
 subjectType: AGENT
-subjectName: OrgLens_Agent
+subjectName: OrgLens_Assistant
 testCases:
   # --- Get Test Coverage ---
   - utterance: "Which classes are under 75% coverage?"
