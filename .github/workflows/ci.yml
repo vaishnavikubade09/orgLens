@@ -46,3 +46,7 @@ jobs:
       - name: Deploy (merges to main)
         if: github.event_name == 'push'
         run: sf project deploy start --source-dir force-app --test-level RunLocalTests --wait 30
+
+      - name: Run agent tests (merges to main)
+        if: github.event_name == 'push'
+        run: sf agent test run --api-name OrgLens_Agent_Tests --wait 20 --result-format human
