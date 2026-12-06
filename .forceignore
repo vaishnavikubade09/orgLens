@@ -16,3 +16,4 @@ node_modules/
 force-app/**/aiAgentDefinitionVersions/**
 force-app/**/aiAgents/**
 force-app/**/aiAuthoringBundles/**
+force-app/**/aiEvaluationDefinitions/**
