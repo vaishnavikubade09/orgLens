@@ -1,3 +1,4 @@
+/** Tests FindingController: open findings only, Mark fixed, and no access without permission. */
 @IsTest
 private class FindingControllerTest {
 

@@ -1,8 +1,18 @@
+/**
+ * Gets the source of an Apex class, trigger or active Flow and asks AI to
+ * explain it in plain English.
+ */
 public with sharing class ExplainAutomationService {
     // Tests replace this with a fake. For Option B use: new ModelsApiPromptClient()
    @TestVisible private static PromptClient client = new ModelsApiPromptClient();
     private static final Integer MAX_CHARS = 20000;
 
+    /**
+     * Explains one automation in plain English.
+     * @param automationName API name of the class, trigger or Flow
+     * @param automationType ApexClass, ApexTrigger or Flow
+     * @return The explanation, or a message if the automation was not found
+     */
     public static String explain(String name, String automationType) {
         if (String.isBlank(name) || !Pattern.matches('[A-Za-z0-9_]+', name)) {
             return 'Please give the API name of a Flow, Apex class or trigger, like Demo_Order_Amount_Checked.';

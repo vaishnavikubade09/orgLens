@@ -1,3 +1,5 @@
+/** Tests GetTestCoverageAction with fake coverage data from ToolingMock. */
+
 @IsTest
 private class GetTestCoverageActionTest {
 

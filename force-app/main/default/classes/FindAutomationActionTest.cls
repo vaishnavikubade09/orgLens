@@ -1,3 +1,4 @@
+
 @IsTest
 private class FindAutomationActionTest {
 
@@ -61,5 +62,23 @@ private class FindAutomationActionTest {
         Test.stopTest();
 
         Assert.isTrue(report.startsWith('I could not read automation'), report);
+    }
+    @IsTest
+    static void usesRealFlowQuery() {
+        // No AutomationService.mockFlows here, so the real FlowDefinitionView query runs
+        Test.setMock(HttpCalloutMock.class, new ToolingMock(new Map<String, String>{
+            'EntityDefinition' => '{"size":1,"records":[{"DurableId":"01Iaj00000Gmf4T","QualifiedApiName":"Demo_Order__c"}]}',
+            'ApexTrigger' => '{"size":1,"records":[{"Name":"DemoOrderTrigger"}]}'
+        }));
+
+        FindAutomationAction.Request req = new FindAutomationAction.Request();
+        req.objectName = 'Demo_Order__c';
+
+        Test.startTest();
+        List<FindAutomationAction.Response> results =
+            FindAutomationAction.run(new List<FindAutomationAction.Request>{ req });
+        Test.stopTest();
+
+        Assert.isNotNull(results[0].report, 'A report should be returned using the real Flow query');
     }
 }

@@ -1,3 +1,6 @@
+/**
+ * Agent action: lists custom fields on an object that are rarely filled in.
+ */
 public with sharing class CheckFieldUsageAction {
 
     public class Request {

@@ -1,5 +1,7 @@
+/**
+ * Agent action: explains an Apex class, trigger or Flow in plain English using AI.
+ */
 public with sharing class ExplainAutomationAction {
-
     public class Request {
         @InvocableVariable(required=true label='Automation Name'
             description='API name of the Flow, Apex class or trigger, such as Demo_Order_Amount_Checked or DemoDiscountService.')
