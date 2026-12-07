@@ -1,7 +1,17 @@
+/**
+ * Counts how often each custom field on an object is filled in, to find
+ * fields that are rarely or never used.
+ */
 public with sharing class FieldUsageService {
     // Each field costs one SOQL query, and Apex allows 100 per transaction
     private static final Integer MAX_FIELDS = 80;
 
+    /**
+     * Checks custom field usage on an object.
+     * @param objectName API name of the object, for example Demo_Order__c
+     * @param thresholdPercent Fields filled in on fewer records than this percentage are reported
+     * @return A readable report of rarely used fields and fields that could not be checked
+     */
     public static String checkUsage(String objectName, Integer thresholdPercent) {
         if (String.isBlank(objectName) || !Pattern.matches('[A-Za-z0-9_]+', objectName)) {
             return 'Please give an object API name, like Account or Demo_Order__c.';

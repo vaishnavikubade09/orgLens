@@ -1,3 +1,4 @@
+/** Tests ExplainAutomationAction with a fake PromptClient, so no real AI is called. */
 @IsTest
 private class ExplainAutomationActionTest {
 
@@ -70,5 +71,22 @@ private class ExplainAutomationActionTest {
         Test.stopTest();
 
         Assert.isTrue(result.startsWith('I could not read the definition'), result);
+    }
+    @IsTest
+    static void returnsMessageOnToolingError() {
+        // Tooling API fails with 500, so the catch block (lines 31-32) runs
+        Test.setMock(HttpCalloutMock.class, new ToolingMock(500, '{"error":"Server error"}'));
+        ExplainAutomationService.client = new FakePromptClient();
+
+        ExplainAutomationAction.Request req = new ExplainAutomationAction.Request();
+        req.automationName = 'Demo_Order_Amount_Checked';
+        req.automationType = 'Flow';
+
+        Test.startTest();
+        List<ExplainAutomationAction.Response> results = 
+            ExplainAutomationAction.run(new List<ExplainAutomationAction.Request>{ req });
+        Test.stopTest();
+
+        Assert.isNotNull(results[0].explanation, 'An error message should be returned');
     }
 }

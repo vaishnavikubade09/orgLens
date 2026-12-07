@@ -1,3 +1,4 @@
+/** Tests CheckFieldUsageAction on Org_Finding__c: unused fields and fields that cannot be checked. */
 @IsTest
 private class CheckFieldUsageActionTest {
 

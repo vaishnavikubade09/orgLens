@@ -1,3 +1,8 @@
+
+/**
+ * PromptClient that runs a Prompt Builder template through ConnectApi.EinsteinLLM.
+ * Kept as an alternative; it works in Prompt Builder but failed when called from Apex.
+ */
 public with sharing class EinsteinPromptClient implements PromptClient {
     public String generate(String templateApiName, String sourceText) {
         ConnectApi.WrappedValue source = new ConnectApi.WrappedValue();

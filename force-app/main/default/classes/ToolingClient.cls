@@ -1,8 +1,20 @@
+/**
+ * Sends read-only queries to the Salesforce Tooling API through the
+ * `Tooling` Named Credential, so no tokens or session IDs are stored in code.
+ */
 public with sharing class ToolingClient {
     @TestVisible private static final String API_VERSION = 'v68.0';
 
+    /**
+     * Thrown when the Tooling API returns an error (any status other than 200).
+     */
     public class ToolingException extends Exception {}
 
+    /**
+     * Runs a Tooling API SOQL query and returns the records.
+     * @param soql The Tooling API query, for example SELECT Id FROM ApexClass
+     * @return The records as a list of field-name-to-value maps
+     */
     public static List<Map<String, Object>> query(String soql) {
         HttpRequest req = new HttpRequest();
         req.setEndpoint('callout:Tooling/services/data/' + API_VERSION

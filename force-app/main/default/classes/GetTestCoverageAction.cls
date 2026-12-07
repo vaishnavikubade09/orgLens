@@ -1,5 +1,11 @@
+/**
+ * Agent action: lists Apex classes whose test coverage is below a threshold.
+ */
 public with sharing class GetTestCoverageAction {
 
+    /**
+     * Input from the agent.
+     */
     public class Request {
         @InvocableVariable(label='Minimum Percent'
             description='Coverage threshold in percent, from 1 to 100. Use 75 if the user does not give one.')

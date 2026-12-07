@@ -1,3 +1,7 @@
+/**
+ * PromptClient that calls the Einstein Models API (aiplatform.ModelsAPI).
+ * Used because Prompt Builder templates failed when called from Apex.
+ */
 public with sharing class ModelsApiPromptClient implements PromptClient {
     private static final String INSTRUCTIONS =
         'You are a senior Salesforce developer. Explain the following automation to a '

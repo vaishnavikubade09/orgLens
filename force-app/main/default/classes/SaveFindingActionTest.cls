@@ -1,3 +1,4 @@
+/** Tests SaveFindingAction: saves a finding, applies defaults, and blocks users without access. */
 @IsTest
 private class SaveFindingActionTest {
 

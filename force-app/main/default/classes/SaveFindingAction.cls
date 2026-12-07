@@ -1,3 +1,7 @@
+/**
+ * Agent action: saves a problem found by the agent as an Org_Finding__c record,
+ * so the team can track and fix it.
+ */
 public with sharing class SaveFindingAction {
     private static final Set<String> TYPES =
         new Set<String>{ 'Automation', 'Coverage', 'Unused Field', 'Other' };
