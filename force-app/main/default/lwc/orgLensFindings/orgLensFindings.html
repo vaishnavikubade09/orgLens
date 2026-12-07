@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="OrgLens Findings" icon-name="utility:warning">
+        <template lwc:if={error}>
+            <p class="slds-p-around_medium slds-text-color_error">Could not load findings.</p>
+        </template>
+        <template lwc:elseif={hasFindings}>
+            <lightning-datatable
+                key-field="Id"
+                data={findings}
+                columns={columns}
+                hide-checkbox-column
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </template>
+        <template lwc:else>
+            <p class="slds-p-around_medium">No open findings. Ask OrgLens to analyse your org and save what it finds.</p>
+        </template>
+    </lightning-card>
+</template>
