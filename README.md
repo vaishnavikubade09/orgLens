@@ -87,4 +87,4 @@ Agentforce · Agent Script · Agentforce DX · Apex (`@InvocableMethod`) · Tool
 See [DECISIONS.md](DECISIONS.md) for the full story: why CI uses Client Credentials, why agent files are published rather than deployed, how Flows are matched by object ID, why AI calls go through the Models API, and more.
 
 ## Author
-(**Vaishnavi Kubade**)[https://www.linkedin.com/in/vaishnavi-kubade-9b7aa11bb/]– Salesforce Developer
+[**Vaishnavi Kubade**](https://www.linkedin.com/in/vaishnavi-kubade-9b7aa11bb/) – Salesforce Developer
