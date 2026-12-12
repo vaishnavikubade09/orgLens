@@ -26,14 +26,14 @@ Saved findings appear in the **OrgLens Findings** table on the Home page, where 
 ## Architecture
 ```mermaid
 flowchart TD
-    U[Admin or developer] -->|asks in the Agentforce panel| A[OrgLens Assistant<br/>Agent Script: router + subagents]
-    A --> C[5 Apex invocable actions]
-    C --> T[Tooling API<br/>via Named Credential]
-    C --> S[SOQL + Schema describe]
-    C --> M[Models API<br/>AI explanations]
-    C --> F[(Org_Finding__c)]
-    F --> L[orgLensFindings LWC<br/>on the Home page]
-    G[GitHub Actions] -->|scan, test, deploy| C
+    U["Admin or<br/>developer"] -->|"asks in<br/>Agentforce"| A["OrgLens<br/>Assistant<br/>(Agent Script)"]
+    G["GitHub<br/>Actions"] -->|"scan, test,<br/>deploy"| C
+    A --> C["5 Apex<br/>actions"]
+    C --> T["Tooling API<br/>(Named<br/>Credential)"]
+    C --> S["SOQL and<br/>Schema"]
+    C --> M["Models API<br/>(AI)"]
+    C --> F[("Org<br/>Findings")]
+    F --> L["Findings<br/>LWC on<br/>Home page"]
 ```
 
 ## Built with
