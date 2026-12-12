@@ -19,17 +19,6 @@ Salesforce orgs get messy over the years: triggers and Flows on the same object,
 | "Save that as a high finding" | Asks first, then saves an Org Finding |
 | "Delete the unused fields" | Refuses – OrgLens is read-only by design |
 
-### Example conversations
-| Explain automation | Field Unused |
-| --- | --- |
-| ![Agent explaining automation](docs/images/explain-automation.png) | ![Agent listing field unused](docs/images/field-unused.png) |
-| **Saving a finding** |
-| ![Agent asking before saving a finding](docs/images/saved-findings.png) |
-
-### Findings
-Saved findings appear in the **OrgLens Findings** table on the Home page, where they can be closed with **Mark fixed**.
-![An Org Finding record saved by the agent](docs/images/finding-record.png)
-
 ## Architecture
 ```mermaid
 flowchart TD
@@ -76,6 +65,17 @@ Agentforce · Agent Script · Agentforce DX · Apex (`@InvocableMethod`) · Tool
 - **Agent tests:** 12 test cases in `specs/` check routing, action choice, confirm-before-save and refusals.
 - **Code Analyzer:** 0 Critical, 0 High.
 - **CI/CD:** every pull request runs Code Analyzer, a validation deploy and all Apex tests. Every merge to `main` deploys and runs the agent tests.
+
+### Example conversations
+| Explain automation | Field Unused |
+| --- | --- |
+| ![Agent explaining automation](docs/images/explain-automation.png) | ![Agent listing field unused](docs/images/field-unused.png) |
+| **Saving a finding** |
+| ![Agent asking before saving a finding](docs/images/saved-findings.png) |
+
+### Findings
+Saved findings appear in the **OrgLens Findings** table on the Home page, where they can be closed with **Mark fixed**.
+![An Org Finding record saved by the agent](docs/images/finding-record.png)
 
 ## Install in another org
 1. Create an External Client App and Auth. Provider, then authenticate the `OrgLens_Tooling` External Credential (see DECISIONS.md).
