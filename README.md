@@ -6,7 +6,7 @@
 
 🎥 **Demo video:** <link – added in Task 5>
 
-![OrgLens on the Home page](docs/images/home.png)
+![OrgLens on the Home page](docs/images/homepage.png)
 
 ## Why OrgLens?
 Salesforce orgs get messy over the years: triggers and Flows on the same object, classes without tests, fields nobody uses. Finding this normally means clicking through many Setup pages. With OrgLens you ask one question in the Agentforce panel and get an answer in seconds.
@@ -21,7 +21,16 @@ Salesforce orgs get messy over the years: triggers and Flows on the same object,
 | "Save that as a high finding" | Asks first, then saves an Org Finding |
 | "Delete the unused fields" | Refuses – OrgLens is read-only by design |
 
+### Example conversations
+| Explain automation | Field Unused |
+| --- | --- |
+| ![Agent explaining automation](docs/images/explain-automation.png) | ![Agent listing field unused](docs/images/field-unused.png) |
+| **Explain a Flow** | **Saving a finding** |
+| ![Agent explaining a Flow](docs/images/explain-automation.png) | ![Agent asking before saving a finding](docs/images/saved-findings.png) |
+
+### Findings
 Saved findings appear in the **OrgLens Findings** table on the Home page, where they can be closed with **Mark fixed**.
+![An Org Finding record saved by the agent](docs/images/finding-record.png)
 
 ## Architecture
 ```mermaid
