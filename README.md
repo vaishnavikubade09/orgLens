@@ -4,8 +4,6 @@
 
 **Ask your Salesforce org anything.** OrgLens is an Agentforce employee agent that helps admins and developers understand and clean up any Salesforce org. It finds the automation on an object, test-coverage gaps and unused fields, explains Flows and code in plain English, and saves problems as findings the team can track on the Home page.
 
-🎥 **Demo video:** <link – added in Task 5>
-
 ![OrgLens on the Home page](docs/images/homepage.png)
 
 ## Why OrgLens?
