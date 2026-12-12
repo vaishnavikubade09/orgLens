@@ -25,8 +25,8 @@ Salesforce orgs get messy over the years: triggers and Flows on the same object,
 | Explain automation | Field Unused |
 | --- | --- |
 | ![Agent explaining automation](docs/images/explain-automation.png) | ![Agent listing field unused](docs/images/field-unused.png) |
-| **Explain a Flow** | **Saving a finding** |
-| ![Agent explaining a Flow](docs/images/explain-automation.png) | ![Agent asking before saving a finding](docs/images/saved-findings.png) |
+| **Saving a finding** |
+| ![Agent asking before saving a finding](docs/images/saved-findings.png) |
 
 ### Findings
 Saved findings appear in the **OrgLens Findings** table on the Home page, where they can be closed with **Mark fixed**.
