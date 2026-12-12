@@ -6,6 +6,21 @@
 
 ![OrgLens on the Home page](docs/images/homepage.png)
 
+## Contents
+- [Why OrgLens?](#why-orglens)
+- [What it can do](#what-it-can-do)
+- [Architecture](#architecture)
+- [Built with](#built-with)
+- [The five agent actions](#the-five-agent-actions)
+- [Project structure](#project-structure)
+- [Security](#security)
+- [Testing](#testing)
+- [Example conversations](#example-conversations)
+- [Findings](#findings)
+- [Install in another org](#install-in-another-org)
+- [Design decisions](#design-decisions)
+- [Author](#author)
+
 ## Why OrgLens?
 Salesforce orgs get messy over the years: triggers and Flows on the same object, classes without tests, fields nobody uses. Finding this normally means clicking through many Setup pages. With OrgLens you ask one question in the Agentforce panel and get an answer in seconds.
 
